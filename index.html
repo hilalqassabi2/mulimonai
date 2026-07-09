@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>أسبوع الابتكار في المدارس — فريق الملهمون AI</title>
+<meta name="description" content="الحملة الإعلامية المتكاملة لمبادرة أسبوع الابتكار في المدارس — المشروع الختامي لفريق الملهمون AI">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;800;900&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.4/chart.umd.min.js"></script>
+<style>
+:root{
+  --navy:#101A3E; --navy2:#1E2761; --navy3:#27306E;
+  --teal:#028090; --teal-l:#06A3B5;
+  --gold:#F4B41A; --gold-d:#D99A05;
+  --paper:#F4F7FB; --card:#FFFFFF;
+  --ink:#1B2430; --mute:#5B6B7C; --line:#E3EAF2;
+  --radius:18px;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'Tajawal',Tahoma,Arial,sans-serif;background:var(--paper);color:var(--ink);line-height:1.8}
+h1,h2,h3,.display{font-family:'Cairo','Tajawal',Tahoma,sans-serif}
+img,video{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+::selection{background:var(--gold);color:var(--navy)}
+
+/* ===== nav ===== */
+nav{position:sticky;top:0;z-index:50;background:rgba(16,26,62,.92);backdrop-filter:blur(10px);border-bottom:1px solid rgba(244,180,26,.25)}
+.nav-in{max-width:1150px;margin:auto;display:flex;align-items:center;gap:1.2rem;padding:.7rem 1.2rem}
+.brand{font-family:'Cairo';font-weight:900;color:#fff;font-size:1.02rem;white-space:nowrap}
+.brand b{color:var(--gold)}
+.nav-links{display:flex;gap:.2rem;margin-inline-start:auto;overflow-x:auto;scrollbar-width:none}
+.nav-links::-webkit-scrollbar{display:none}
+.nav-links a{color:#C9D6EE;font-size:.9rem;padding:.45rem .8rem;border-radius:99px;white-space:nowrap;transition:.25s}
+.nav-links a:hover,.nav-links a:focus-visible{background:rgba(244,180,26,.15);color:var(--gold);outline:none}
+
+/* ===== hero ===== */
+header{background:radial-gradient(1100px 600px at 85% -10%,#2A3573 0%,var(--navy) 55%);color:#fff;position:relative;overflow:hidden}
+.hero{max-width:1150px;margin:auto;padding:5.2rem 1.2rem 4.6rem;position:relative;z-index:2;text-align:center}
+.eyebrow{display:inline-block;font-size:.85rem;letter-spacing:.5px;color:var(--gold);border:1px solid rgba(244,180,26,.45);border-radius:99px;padding:.3rem 1.1rem;margin-bottom:1.4rem}
+.hero h1{font-size:clamp(1.7rem,4.6vw,3.1rem);font-weight:900;line-height:1.55;max-width:900px;margin:0 auto .6rem}
+.hero h1 .gold{color:var(--gold)}
+.hero p.sub{color:#AFC4E8;max-width:640px;margin:.6rem auto 0;font-size:1.05rem}
+/* circuit spark — signature */
+.circuit{width:min(420px,80%);margin:1.6rem auto .4rem;position:relative;height:26px}
+.circuit svg{width:100%;height:100%}
+.circuit .trace{stroke:var(--teal-l);stroke-width:2;fill:none;opacity:.85}
+.circuit .node{fill:var(--gold)}
+.circuit .spark{fill:#fff;filter:drop-shadow(0 0 6px var(--gold))}
+@media (prefers-reduced-motion:no-preference){
+  .spark{animation:travel 3.6s linear infinite}
+  @keyframes travel{0%{transform:translateX(0)}100%{transform:translateX(-400px)}}
+}
+.team{display:flex;flex-wrap:wrap;gap:.55rem;justify-content:center;margin-top:1.7rem}
+.chip{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);border-radius:99px;padding:.4rem 1.1rem;font-size:.92rem;color:#E7EEFA;transition:.25s}
+.chip.lead{border-color:var(--gold);color:var(--gold)}
+.chip:hover{transform:translateY(-2px);background:rgba(244,180,26,.14)}
+.hero-cta{display:flex;gap:.8rem;justify-content:center;margin-top:2.1rem;flex-wrap:wrap}
+.btn{font-family:'Cairo';font-weight:800;border-radius:99px;padding:.75rem 1.7rem;font-size:.98rem;cursor:pointer;border:0;transition:.25s}
+.btn-gold{background:var(--gold);color:var(--navy)}
+.btn-gold:hover{background:#FFC93E;transform:translateY(-2px)}
+.btn-ghost{background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.4)}
+.btn-ghost:hover{border-color:var(--gold);color:var(--gold)}
+
+/* ===== sections ===== */
+section{max-width:1150px;margin:auto;padding:4.2rem 1.2rem 1.4rem}
+.sec-head{display:flex;align-items:center;gap:.9rem;margin-bottom:2rem}
+.node-mark{width:16px;height:16px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 5px rgba(244,180,26,.2);flex:none}
+.sec-head h2{font-size:clamp(1.35rem,3vw,1.9rem);font-weight:900;color:var(--navy)}
+.sec-head .tag{margin-inline-start:auto;font-size:.8rem;color:var(--mute);border:1px solid var(--line);border-radius:99px;padding:.25rem .9rem;white-space:nowrap}
+
+/* reveal on scroll */
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s ease}
+.reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}}
+
+/* ===== stats strip ===== */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem}
+@media(max-width:820px){.stats{grid-template-columns:repeat(2,1fr)}}
+.stat{background:var(--navy2);color:#fff;border-radius:var(--radius);padding:1.5rem 1rem;text-align:center;box-shadow:0 10px 26px rgba(16,26,62,.18)}
+.stat .num{font-family:'Cairo';font-size:clamp(1.7rem,3.4vw,2.5rem);font-weight:900;color:var(--gold)}
+.stat .lbl{color:#AFC4E8;font-size:.95rem;margin-top:.2rem}
+
+/* ===== content cards ===== */
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:1.2rem}
+.post{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:1.4rem;box-shadow:0 6px 20px rgba(16,26,62,.06);display:flex;flex-direction:column;transition:.25s}
+.post:hover{transform:translateY(-4px);box-shadow:0 14px 30px rgba(16,26,62,.12)}
+.post-head{display:flex;align-items:center;gap:.7rem;margin-bottom:.9rem}
+.p-ic{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;font-family:'Cairo';font-weight:900;font-size:1.15rem;color:#fff;flex:none}
+.ic-x{background:#111}.ic-ig{background:linear-gradient(45deg,#F58529,#DD2A7B,#8134AF)}.ic-cam{background:var(--teal)}.ic-cta{background:var(--gold);color:var(--navy)}
+.post h3{font-size:1.05rem;color:var(--navy)}
+.post .body{white-space:pre-line;font-size:.97rem;color:#33404E;flex:1}
+.post .tagline{color:var(--teal);font-weight:700}
+.copy-btn{margin-top:1.1rem;align-self:flex-start;background:var(--paper);border:1px solid var(--line);border-radius:99px;padding:.4rem 1.2rem;font-family:'Tajawal';font-size:.85rem;color:var(--navy2);cursor:pointer;transition:.2s}
+.copy-btn:hover{border-color:var(--teal);color:var(--teal)}
+.copy-btn.done{background:var(--teal);border-color:var(--teal);color:#fff}
+
+/* ===== design section ===== */
+.design-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:1.6rem;align-items:start}
+@media(max-width:880px){.design-grid{grid-template-columns:1fr}}
+.frame{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;box-shadow:0 10px 26px rgba(16,26,62,.1)}
+.frame img{width:100%}
+.ph{padding:3.5rem 1.5rem;text-align:center;color:var(--mute);background:repeating-linear-gradient(45deg,#F8FAFD,#F8FAFD 12px,#F1F5FA 12px,#F1F5FA 24px)}
+.ph b{color:var(--navy2)}
+.spec{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:1.4rem}
+.spec h3{color:var(--navy);margin-bottom:.8rem;font-size:1.05rem}
+.swatches{display:flex;gap:.6rem;margin:.6rem 0 1.1rem;flex-wrap:wrap}
+.sw{width:64px;text-align:center;font-size:.72rem;color:var(--mute)}
+.sw i{display:block;height:44px;border-radius:10px;margin-bottom:.3rem;border:1px solid var(--line)}
+.spec ul{list-style:none}
+.spec li{padding:.45rem 0;border-bottom:1px dashed var(--line);font-size:.93rem;display:flex;gap:.6rem}
+.spec li:last-child{border:none}
+.spec li b{color:var(--teal);flex:none}
+
+/* ===== video ===== */
+.video-wrap{background:var(--navy);border-radius:var(--radius);overflow:hidden;box-shadow:0 16px 40px rgba(16,26,62,.3)}
+.video-wrap video{width:100%;aspect-ratio:16/9;background:#000}
+.video-ph{aspect-ratio:16/9;display:grid;place-items:center;color:#AFC4E8;text-align:center;padding:2rem;background:radial-gradient(600px 300px at 50% 0%,#27306E,var(--navy))}
+.video-ph .play{width:82px;height:82px;border-radius:50%;background:var(--gold);display:grid;place-items:center;margin:0 auto 1rem;font-size:1.8rem;color:var(--navy)}
+.timeline{display:grid;grid-template-columns:repeat(6,1fr);gap:.7rem;margin-top:1.4rem}
+@media(max-width:880px){.timeline{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:560px){.timeline{grid-template-columns:repeat(2,1fr)}}
+.tl{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:.9rem .8rem;font-size:.82rem;transition:.25s;cursor:default}
+.tl:hover{border-color:var(--gold);transform:translateY(-3px)}
+.tl .t{font-family:'Cairo';font-weight:800;color:var(--gold-d);font-size:.78rem}
+.tl .n{font-weight:700;color:var(--navy);margin:.15rem 0}
+.tl p{color:var(--mute);line-height:1.55}
+
+/* ===== data tabs ===== */
+.tabs{display:flex;gap:.5rem;flex-wrap:wrap;margin-bottom:1.6rem}
+.tab{font-family:'Cairo';font-weight:800;font-size:.92rem;border:1.5px solid var(--line);background:var(--card);color:var(--mute);border-radius:99px;padding:.55rem 1.5rem;cursor:pointer;transition:.25s}
+.tab[aria-selected="true"]{background:var(--navy2);border-color:var(--navy2);color:var(--gold)}
+.panel{display:none}
+.panel.active{display:block;animation:fade .45s ease}
+@keyframes fade{from{opacity:0;transform:translateY(10px)}to{opacity:1}}
+.grid8{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem}
+@media(max-width:820px){.grid8{grid-template-columns:repeat(2,1fr)}}
+.mini{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:1.2rem 1rem;text-align:center;transition:.25s}
+.mini:hover{border-color:var(--teal);transform:translateY(-3px)}
+.mini .num{font-family:'Cairo';font-weight:900;font-size:1.75rem;color:var(--navy2)}
+.mini .lbl{color:var(--mute);font-size:.88rem}
+.chart-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:1.2rem}
+@media(max-width:880px){.chart-grid{grid-template-columns:1fr}}
+.chart-card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:1.2rem}
+.chart-card h3{font-size:1rem;color:var(--navy);margin-bottom:.8rem;text-align:center}
+.chart-box{position:relative;width:100%}
+.msgs{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1.2rem}
+.msg{border-radius:var(--radius);padding:1.5rem;color:#fff;box-shadow:0 10px 26px rgba(16,26,62,.16)}
+.msg.a{background:linear-gradient(135deg,#B8860B,var(--gold-d))}
+.msg.b{background:linear-gradient(135deg,var(--teal),#036575)}
+.msg.c{background:linear-gradient(135deg,var(--navy3),var(--navy))}
+.msg .big{font-family:'Cairo';font-weight:900;font-size:2rem}
+.msg p{opacity:.92;font-size:.95rem;margin-top:.3rem}
+
+/* ===== accordion ===== */
+.acc{background:var(--card);border:1px solid var(--line);border-radius:16px;margin-bottom:.9rem;overflow:hidden}
+.acc button{width:100%;text-align:right;background:none;border:0;font-family:'Cairo';font-weight:800;font-size:1rem;color:var(--navy);padding:1.1rem 1.3rem;cursor:pointer;display:flex;align-items:center;gap:.8rem}
+.acc button .pm{margin-inline-start:auto;width:26px;height:26px;border-radius:50%;background:var(--paper);display:grid;place-items:center;color:var(--teal);font-weight:900;transition:.3s;flex:none}
+.acc.open .pm{transform:rotate(45deg);background:var(--gold);color:var(--navy)}
+.acc .a-body{max-height:0;overflow:hidden;transition:max-height .45s ease}
+.acc .a-body div{padding:0 1.3rem 1.3rem;color:#33404E;font-size:.96rem}
+.acc .a-body ul{margin-top:.4rem;padding-inline-start:1.2rem}
+.acc .a-body li{margin-bottom:.35rem}
+
+/* ===== footer ===== */
+footer{margin-top:4.5rem;background:var(--navy);color:#AFC4E8;text-align:center;padding:3rem 1.2rem}
+footer .hash{font-family:'Cairo';font-weight:900;color:var(--gold);font-size:1.25rem;margin-bottom:.6rem}
+footer small{display:block;margin-top:1rem;color:#7C8DB5}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-in">
+    <span class="brand">أسبوع <b>الابتكار</b> في المدارس</span>
+    <div class="nav-links">
+      <a href="#content">المحتوى</a>
+      <a href="#design">التصميم</a>
+      <a href="#video">الفيديو</a>
+      <a href="#data">البيانات</a>
+      <a href="#qa">الأسئلة التحليلية</a>
+    </div>
+  </div>
+</nav>
+
+<header>
+  <div class="hero">
+    <span class="eyebrow">وزارة التربية والتعليم · التمرين الختامي لدورة الإعلام · يوليو 2026م</span>
+    <h1>«أسبوع الابتكار في المدارس..<br>هنا تبدأ <span class="gold">الفكرة</span>.. وهنا يُصنع <span class="gold">المستقبل</span>»</h1>
+    <div class="circuit" aria-hidden="true">
+      <svg viewBox="0 0 420 26">
+        <path class="trace" d="M0 13 H90 L104 4 H180 L194 22 H300 L314 13 H420"/>
+        <circle class="node" cx="90" cy="13" r="4"/>
+        <circle class="node" cx="194" cy="22" r="4"/>
+        <circle class="node" cx="314" cy="13" r="4"/>
+        <circle class="spark" cx="410" cy="13" r="5"/>
+      </svg>
+    </div>
+    <p class="sub">حملة إعلامية متكاملة: محتوى، تصميم، فيديو، وقصة بيانات — من فكرةٍ في فصلٍ دراسي إلى 1,485 مشروعًا طلابيًا</p>
+    <div class="team">
+      <span class="chip lead">فريق الملهمون AI</span>
+      <span class="chip">علي الغافري</span>
+      <span class="chip">محمد المقبالي</span>
+      <span class="chip">درويش البلوشي</span>
+      <span class="chip">هلال القصابي</span>
+    </div>
+    <div class="hero-cta">
+      <a href="#video"><button class="btn btn-gold">▶ شاهد الفيديو</button></a>
+      <a href="#data"><button class="btn btn-ghost">استكشف البيانات</button></a>
+    </div>
+  </div>
+</header>
+
+<!-- ===== stats strip ===== -->
+<section>
+  <div class="stats reveal">
+    <div class="stat"><div class="num" data-count="620">0</div><div class="lbl">مدرسة مشاركة</div></div>
+    <div class="stat"><div class="num" data-count="118450">0</div><div class="lbl">طالبًا وطالبة</div></div>
+    <div class="stat"><div class="num" data-count="1485">0</div><div class="lbl">مشروعًا منفذًا</div></div>
+    <div class="stat"><div class="num" data-count="11">0</div><div class="lbl">محافظة</div></div>
+  </div>
+</section>
+
+<!-- ===== content ===== -->
+<section id="content">
+  <div class="sec-head reveal"><span class="node-mark"></span><h2>المحتوى النصي</h2><span class="tag">الجزء الأول · رسالة واحدة لكل منصة بأسلوبها</span></div>
+  <div class="cards">
+    <article class="post reveal">
+      <div class="post-head"><span class="p-ic ic-x">𝕏</span><h3>منشور منصة X</h3></div>
+      <div class="body" id="txt-x">🚀 من فكرةٍ في فصلٍ دراسي.. إلى 1,485 مشروعًا طلابيًا في 620 مدرسة!
+ينطلق «أسبوع الابتكار في المدارس» في جميع محافظات سلطنة عُمان، احتفاءً بإبداع أكثر من 118 ألف طالبٍ وطالبة.
+تابعوا الفعاليات وشاركونا الإلهام عبر الوسم:
+<span class="tagline">#أسبوع_الابتكار_في_المدارس</span></div>
+      <button class="copy-btn" data-copy="txt-x">نسخ المنشور</button>
+    </article>
+    <article class="post reveal">
+      <div class="post-head"><span class="p-ic ic-ig">◉</span><h3>منشور إنستغرام / فيسبوك</h3></div>
+      <div class="body" id="txt-ig">✨ ماذا يحدث حين نمنح طلبتنا مساحةً ليبتكروا؟
+خلال «أسبوع الابتكار في المدارس»، تحوّلت الفصول الدراسية في 11 محافظة إلى مختبراتٍ حيّة للأفكار؛ 118,450 طالبًا وطالبة، و9,820 معلمًا ومعلمة، أنجزوا معًا 1,485 مشروعًا في الروبوت والبرمجة والذكاء الاصطناعي والاستدامة. 🤖💡
+وخلف كل مشروعٍ قصة: فكرةٌ وُلدت من سؤال، ويدٌ صغيرة صنعت حلًّا كبيرًا.
+📍 تابعوا معارض المحافظات طوال الأسبوع، وشاركونا صور إبداعات أبنائكم.
+<span class="tagline">#أسبوع_الابتكار_في_المدارس #وزارة_التربية_والتعليم #عمان_تبتكر</span></div>
+      <button class="copy-btn" data-copy="txt-ig">نسخ المنشور</button>
+    </article>
+    <article class="post reveal">
+      <div class="post-head"><span class="p-ic ic-cam">📷</span><h3>تعليق الصورة</h3></div>
+      <div class="body" id="txt-cap">عقولٌ صغيرة.. وأفكارٌ بحجم الوطن 🇴🇲✨
+من فعاليات «أسبوع الابتكار في المدارس» — حيث يتحوّل الفضول إلى مشاريع حقيقية.
+<span class="tagline">#أسبوع_الابتكار_في_المدارس</span></div>
+      <button class="copy-btn" data-copy="txt-cap">نسخ التعليق</button>
+    </article>
+    <article class="post reveal">
+      <div class="post-head"><span class="p-ic ic-cta">✦</span><h3>الدعوة لاتخاذ إجراء (CTA)</h3></div>
+      <div class="body" id="txt-cta"><b>للمدارس والمعلمين:</b> «سجّلوا مشاريع طلبتكم الآن عبر منصة المبادرة قبل انطلاق الأسبوع»
+<b>للجمهور وأولياء الأمور:</b> «شاركوا صور إبداعات أبنائكم بالوسم #أسبوع_الابتكار_في_المدارس وكونوا جزءًا من القصة»</div>
+      <button class="copy-btn" data-copy="txt-cta">نسخ الدعوة</button>
+    </article>
+  </div>
+</section>
+
+<!-- ===== design ===== -->
+<section id="design">
+  <div class="sec-head reveal"><span class="node-mark"></span><h2>التصميم</h2><span class="tag">الجزء الثاني · هوية بصرية موحدة</span></div>
+  <div class="design-grid">
+    <div class="frame reveal">
+      <img src="assets/design.png" alt="تصميم منشور الحملة"
+           onerror="this.outerHTML='<div class=&quot;ph&quot;><b>📌 ضع تصميم Canva هنا</b><br>ارفع الصورة باسم <b>assets/design.png</b> في مستودع GitHub وستظهر تلقائيًا</div>'">
+    </div>
+    <div class="spec reveal">
+      <h3>مواصفات الهوية البصرية</h3>
+      <div class="swatches">
+        <span class="sw"><i style="background:#1E2761"></i>كحلي أساسي</span>
+        <span class="sw"><i style="background:#028090"></i>فيروزي ثانوي</span>
+        <span class="sw"><i style="background:#F4B41A"></i>ذهبي مميز</span>
+        <span class="sw"><i style="background:#FFFFFF"></i>أبيض</span>
+      </div>
+      <ul>
+        <li><b>الخطوط:</b> Cairo للعناوين · Tajawal للنصوص</li>
+        <li><b>الشعار:</b> شعار الوزارة أعلى التصميم مع شعار رؤية عُمان 2040</li>
+        <li><b>الصورة:</b> طلبة عُمانيون يعملون على روبوت في بيئة صفية حقيقية</li>
+        <li><b>الأيقونات:</b> نمط خطي موحّد: مصباح · روبوت · ترس · رسم بياني</li>
+        <li><b>الثبات:</b> الألوان والخط وموضع الشعار والوسم موحّدة عبر كل المنصات</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ===== video ===== -->
+<section id="video">
+  <div class="sec-head reveal"><span class="node-mark"></span><h2>الفيديو القصير</h2><span class="tag">الجزء الثالث · 50 ثانية · إنتاج Veo 3</span></div>
+  <div class="video-wrap reveal">
+    <video controls preload="metadata" id="campaign-video" poster="assets/poster.jpg">
+      <source src="assets/video.mp4" type="video/mp4">
+    </video>
+  </div>
+  <div class="timeline">
+    <div class="tl"><div class="t">0–8 ث</div><div class="n">الافتتاحية الخاطفة</div><p>سؤال مباشر + روبوت ينطلق نحو الكاميرا</p></div>
+    <div class="tl"><div class="t">8–16 ث</div><div class="n">فصول تتحول لمختبرات</div><p>لقطات تتبّع لطلبة يبرمجون ويركّبون</p></div>
+    <div class="tl"><div class="t">16–24 ث</div><div class="n">لقطات الاتساع</div><p>620 مدرسة · 11 محافظة · 1,485 مشروعًا</p></div>
+    <div class="tl"><div class="t">24–32 ث</div><div class="n">المقابلة الإنسانية</div><p>«هنا لا نحفظ العلم فقط.. نحن نصنعه»</p></div>
+    <div class="tl"><div class="t">32–40 ث</div><div class="n">الذروة العاطفية</div><p>حركة بطيئة للتكريم والفرح</p></div>
+    <div class="tl"><div class="t">40–50 ث</div><div class="n">الخاتمة والدعوة</div><p>الشعار + الوسم + دعوة المشاركة</p></div>
+  </div>
+</section>
+
+<!-- ===== data ===== -->
+<section id="data">
+  <div class="sec-head reveal"><span class="node-mark"></span><h2>قصة البيانات</h2><span class="tag">الجزء الرابع · ثلاثة أشكال لعرض البيانات</span></div>
+  <div class="tabs reveal" role="tablist">
+    <button class="tab" role="tab" aria-selected="true" data-panel="p1">المؤشرات العامة</button>
+    <button class="tab" role="tab" aria-selected="false" data-panel="p2">المخططات البيانية</button>
+    <button class="tab" role="tab" aria-selected="false" data-panel="p3">رسائل الإدارة العليا</button>
+  </div>
+
+  <div class="panel active" id="p1">
+    <div class="grid8">
+      <div class="mini"><div class="num" data-count="11">0</div><div class="lbl">محافظة مشاركة</div></div>
+      <div class="mini"><div class="num" data-count="44">0</div><div class="lbl">مديرية تعليمية</div></div>
+      <div class="mini"><div class="num" data-count="9820">0</div><div class="lbl">معلمًا ومعلمة</div></div>
+      <div class="mini"><div class="num" data-count="2150">0</div><div class="lbl">إداريًا</div></div>
+      <div class="mini"><div class="num" data-count="315">0</div><div class="lbl">ورشة تدريبية</div></div>
+      <div class="mini"><div class="num" data-count="1920">0</div><div class="lbl">ساعة تدريب</div></div>
+      <div class="mini"><div class="num" data-count="760">0</div><div class="lbl">متطوعًا</div></div>
+      <div class="mini"><div class="num" data-count="2390000">0</div><div class="lbl">إجمالي الوصول الإعلامي</div></div>
+    </div>
+  </div>
+
+  <div class="panel" id="p2">
+    <div class="chart-grid">
+      <div class="chart-card"><h3>عدد المشاريع حسب المحافظة</h3><div class="chart-box" style="height:420px"><canvas id="chGov"></canvas></div></div>
+      <div>
+        <div class="chart-card" style="margin-bottom:1.2rem"><h3>معدل التفاعل لكل منصة (%)</h3><div class="chart-box" style="height:190px"><canvas id="chEng"></canvas></div></div>
+        <div class="chart-card"><h3>توزيع الوصول (2.39 مليون)</h3><div class="chart-box" style="height:190px"><canvas id="chReach"></canvas></div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="panel" id="p3">
+    <div class="msgs">
+      <div class="msg a"><div class="big">8.2%</div><p><b>تيك توك الأعلى تفاعلًا</b> بأقل عدد منشورات (15 فقط) — الفيديو القصير أولوية استثمار الحملات القادمة</p></div>
+      <div class="msg b"><div class="big">4.6</div><p><b>مسندم الأعلى إنتاجية</b>: 4.6 مشروع لكل مدرسة رغم أنها الأصغر — الابتكار لا يرتبط بالحجم</p></div>
+      <div class="msg c"><div class="big">11/11</div><p><b>تغطية وطنية كاملة</b> لجميع المحافظات: 620 مدرسة و118,450 طالبًا بلا استثناء</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Q&A ===== -->
+<section id="qa">
+  <div class="sec-head reveal"><span class="node-mark"></span><h2>الأسئلة التحليلية</h2><span class="tag">منهجية الفريق وقياس الأثر</span></div>
+
+  <div class="acc reveal">
+    <button aria-expanded="false">لماذا اخترنا هذه الرسالة؟<span class="pm">+</span></button>
+    <div class="a-body"><div>اخترنا رسالة «الابتكار حاضر في كل مدرسة عُمانية» لأن البيانات تدعمها بقوة (تغطية 11 محافظة و620 مدرسة)، ولأنها رسالة جامعة تخاطب الطالب بالفخر، وولي الأمر بالطمأنينة، والمجتمع بصورة إيجابية عن التعليم الحكومي. وربطها برقم ملموس (1,485 مشروعًا) يمنحها مصداقية تتجاوز الشعارات العامة.</div></div>
+  </div>
+  <div class="acc reveal">
+    <button aria-expanded="false">لماذا صممنا المحتوى بهذه الطريقة؟<span class="pm">+</span></button>
+    <div class="a-body"><div>صُمّم المحتوى وفق مبدأ «رسالة واحدة لكل منصة بأسلوبها»: X للاختصار والخبر السريع، وإنستغرام وفيسبوك للقصة الإنسانية، وتيك توك للفيديو عالي الإيقاع. واعتمدنا هوية بصرية موحّدة حتى يتعرّف الجمهور على الحملة من النظرة الأولى، مع افتتاحية قوية في الفيديو لأن أول 3 ثوانٍ تحسم قرار المتابعة.</div></div>
+  </div>
+  <div class="acc reveal">
+    <button aria-expanded="false">ما دور الذكاء الاصطناعي في تسريع العمل؟<span class="pm">+</span></button>
+    <div class="a-body"><div>
+      <ul>
+        <li><b>توليد المحتوى:</b> مسودات المنشورات والعناوين بعدة أساليب مع ضبط النبرة الرسمية</li>
+        <li><b>السيناريو والـStoryboard:</b> مشاهد مقسّمة بالتوقيتات في دقائق بدل ساعات</li>
+        <li><b>تحليل البيانات:</b> استخراج الرؤى غير الظاهرة (تفوق مسندم، معدلات التفاعل) وبناء الرسوم آليًا</li>
+        <li><b>الإنتاج المرئي:</b> توليد الفيديو بـ Veo 3 والتعليق الصوتي والترجمة النصية</li>
+        <li><b>النتيجة:</b> تقليص زمن الإعداد من أيام إلى يوم واحد، مع بقاء القرار الإبداعي بيد الفريق</li>
+      </ul>
+    </div></div>
+  </div>
+  <div class="acc reveal">
+    <button aria-expanded="false">كيف نقيس نجاح الحملة؟<span class="pm">+</span></button>
+    <div class="a-body"><div>
+      <ul>
+        <li><b>الوصول الكلي:</b> تجاوز 2.5 مليون عبر تحليلات المنصات الخمس</li>
+        <li><b>معدل التفاعل:</b> متوسط 6% وأكثر (التفاعل ÷ الوصول)</li>
+        <li><b>محتوى الجمهور:</b> 1,000 منشور على الوسم الرسمي من المدارس والأسر</li>
+        <li><b>التسجيل في المبادرة:</b> نمو 15% في المدارس والمشاريع المسجلة</li>
+        <li><b>نسبة إكمال الفيديو:</b> 50% يكملون المشاهدة</li>
+        <li><b>الأثر النوعي:</b> رضا 85% في استبانة المدارس وتغطية في 3 وسائل إعلام</li>
+      </ul>
+    </div></div>
+  </div>
+</section>
+
+<footer>
+  <div class="hash">#أسبوع_الابتكار_في_المدارس</div>
+  <div>التمرين الختامي لدورة الإعلام · فريق الملهمون AI</div>
+  <small>علي الغافري · محمد المقبالي · درويش البلوشي · هلال القصابي — يوليو 2026م</small>
+</footer>
+
+<script>
+/* ===== scroll reveal ===== */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+/* ===== animated counters ===== */
+const fmt=n=>n>=1000000?(n/1000000).toFixed(2).replace(/\.?0+$/,'')+' مليون':n.toLocaleString('en-US');
+const cio=new IntersectionObserver(es=>es.forEach(e=>{
+  if(!e.isIntersecting)return;cio.unobserve(e.target);
+  const el=e.target,target=+el.dataset.count,dur=1400,t0=performance.now();
+  const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(reduced){el.textContent=fmt(target);return}
+  (function tick(t){const p=Math.min((t-t0)/dur,1),ease=1-Math.pow(1-p,3);
+    el.textContent=fmt(Math.round(target*ease));
+    if(p<1)requestAnimationFrame(tick)})(t0);
+}),{threshold:.4});
+document.querySelectorAll('[data-count]').forEach(el=>cio.observe(el));
+
+/* ===== copy buttons ===== */
+document.querySelectorAll('.copy-btn').forEach(btn=>{
+  btn.addEventListener('click',async()=>{
+    const text=document.getElementById(btn.dataset.copy).innerText;
+    try{await navigator.clipboard.writeText(text)}catch(_){
+      const ta=document.createElement('textarea');ta.value=text;document.body.appendChild(ta);ta.select();document.execCommand('copy');ta.remove();
+    }
+    const old=btn.textContent;btn.textContent='✓ تم النسخ';btn.classList.add('done');
+    setTimeout(()=>{btn.textContent=old;btn.classList.remove('done')},1800);
+  });
+});
+
+/* ===== tabs ===== */
+let chartsBuilt=false;
+document.querySelectorAll('.tab').forEach(tab=>{
+  tab.addEventListener('click',()=>{
+    document.querySelectorAll('.tab').forEach(t=>t.setAttribute('aria-selected','false'));
+    document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));
+    tab.setAttribute('aria-selected','true');
+    document.getElementById(tab.dataset.panel).classList.add('active');
+    if(tab.dataset.panel==='p2'&&!chartsBuilt){buildCharts();chartsBuilt=true}
+    if(tab.dataset.panel==='p1')document.querySelectorAll('#p1 [data-count]').forEach(el=>cio.observe(el));
+  });
+});
+
+/* ===== accordion ===== */
+document.querySelectorAll('.acc button').forEach(btn=>{
+  btn.addEventListener('click',()=>{
+    const acc=btn.parentElement,body=acc.querySelector('.a-body'),open=acc.classList.toggle('open');
+    btn.setAttribute('aria-expanded',open);
+    body.style.maxHeight=open?body.scrollHeight+'px':0;
+  });
+});
+
+/* ===== video placeholder if missing ===== */
+const vid=document.getElementById('campaign-video');
+vid.addEventListener('error',()=>{
+  vid.closest('.video-wrap').innerHTML=
+   '<div class="video-ph"><div><div class="play">▶</div><b style="color:#fff">📌 ضع الفيديو هنا</b><br>ارفع الملف باسم <b style="color:#F4B41A">assets/video.mp4</b> في مستودع GitHub وسيعمل المشغّل تلقائيًا</div></div>';
+},true);
+vid.querySelector('source').addEventListener('error',()=>vid.dispatchEvent(new Event('error')));
+
+/* ===== charts ===== */
+function buildCharts(){
+  if(typeof Chart==='undefined')return;
+  Chart.defaults.font.family="'Tajawal',Tahoma,sans-serif";
+  Chart.defaults.color='#5B6B7C';
+  const NAVY='#1E2761',TEAL='#028090',GOLD='#F4B41A';
+
+  new Chart(document.getElementById('chGov'),{
+    type:'bar',
+    data:{labels:['مسقط','ظفار','شمال الباطنة','جنوب الباطنة','الداخلية','شمال الشرقية','جنوب الشرقية','الظاهرة','مسندم','البريمي','الوسطى'],
+      datasets:[{data:[220,205,198,160,150,132,116,104,82,72,46],backgroundColor:TEAL,borderRadius:6}]},
+    options:{indexAxis:'y',responsive:true,maintainAspectRatio:false,
+      plugins:{legend:{display:false},tooltip:{rtl:true}},
+      scales:{x:{grid:{color:'#EDF2F8'},reverse:true},y:{grid:{display:false},position:'right'}}}
+  });
+
+  new Chart(document.getElementById('chEng'),{
+    type:'bar',
+    data:{labels:['تيك توك','إنستغرام','يوتيوب','فيسبوك','منصة X'],
+      datasets:[{data:[8.2,5.5,4.8,4.3,3.0],backgroundColor:[GOLD,TEAL,TEAL,TEAL,TEAL],borderRadius:6}]},
+    options:{responsive:true,maintainAspectRatio:false,
+      plugins:{legend:{display:false},tooltip:{rtl:true,callbacks:{label:c=>c.parsed.y+'%'}}},
+      scales:{y:{grid:{color:'#EDF2F8'},ticks:{callback:v=>v+'%'}},x:{grid:{display:false}}}}
+  });
+
+  new Chart(document.getElementById('chReach'),{
+    type:'doughnut',
+    data:{labels:['تيك توك','منصة X','إنستغرام','فيسبوك','يوتيوب'],
+      datasets:[{data:[790,620,510,285,185],backgroundColor:[GOLD,NAVY,TEAL,'#5A7FB5','#9FB6D4'],borderWidth:2,borderColor:'#fff'}]},
+    options:{responsive:true,maintainAspectRatio:false,cutout:'62%',
+      plugins:{legend:{position:'left',rtl:true,labels:{boxWidth:14,font:{size:11}}},
+      tooltip:{rtl:true,callbacks:{label:c=>' '+c.label+': '+c.parsed+' ألف'}}}}
+  });
+}
+</script>
+</body>
+</html>
